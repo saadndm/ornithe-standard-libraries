@@ -28,3 +28,9 @@ jobs:
       - name: build
         run: ./gradlew build --stacktrace
 
+      - name: upload jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: osl-${{ github.sha }}
+          path: build/libs/*.jar
+          if-no-files-found: error
